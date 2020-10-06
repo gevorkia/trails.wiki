@@ -21,16 +21,16 @@ Postgres Database Schema
 
 ## reviews
 
-| column name | data type | details  |
-|-------------|-----------|----------|
-| id          | integer   | not null |
-| date        | date      | not null |
-| rating      | integer   | not null |
-| review      | text      | not null |
-| hike_id     | integer   | not null |
-| user_id     | integer   | not null |
-| created_at  | datetime  | not null |
-| updated_at  | datetime  | not null |
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| id          | integer   | not null                  |
+| date        | date      | not null                  |
+| rating      | integer   | not null                  |
+| review      | text      | not null                  |
+| hike_id     | integer   | not null, indexed, unique |
+| user_id     | integer   | not null, indexed, unique |
+| created_at  | datetime  | not null                  |
+| updated_at  | datetime  | not null                  |
 
 * index on hike_id, unique: true
 * index on user_id, unique: true
@@ -38,14 +38,14 @@ Postgres Database Schema
 
 ## photos
 
-| column name | data type | details  |
-|-------------|-----------|----------|
-| id          | integer   | not null |
-| caption     | string    |          |
-| hike_id     | integer   | not null |
-| user_id     | integer   | not null |
-| created_at  | datetime  | not null |
-| updated_at  | datetime  | not null |
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| id          | integer   | not null                  |
+| caption     | string    |                           |
+| hike_id     | integer   | not null, indexed, unique |
+| user_id     | integer   | not null, indexed, unique |
+| created_at  | datetime  | not null                  |
+| updated_at  | datetime  | not null                  |
 
 * index on hike_id, unique: true
 * index on user_id, unique: true
