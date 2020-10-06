@@ -66,3 +66,5 @@ Postgres Database Schema
 | longitude      | float     | not null |
 | created_at     | datetime  | not null |
 | updated_at     | datetime  | not null |
+
+(may need additional tables. such as hike tags like those visible below the length on this link: https://www.alltrails.com/trail/us/california/beaudry-loop)
