@@ -49,3 +49,5 @@ Postgres Database Schema
 
 * index on hike_id, unique: true
 * index on user_id, unique: true
+
+(hike table to come, location data for mapping?) 
