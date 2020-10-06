@@ -35,3 +35,17 @@ Postgres Database Schema
 * index on hike_id, unique: true
 * index on user_id, unique: true
 * (additional db constraint possible for review on date of hike per user)
+
+## photos
+
+| column name | data type | details  |
+|-------------|-----------|----------|
+| id          | integer   | not null |
+| caption     | string    |          |
+| hike_id     | integer   | not null |
+| user_id     | integer   | not null |
+| created_at  | datetime  | not null |
+| updated_at  | datetime  | not null |
+
+* index on hike_id, unique: true
+* index on user_id, unique: true
