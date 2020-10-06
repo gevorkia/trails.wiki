@@ -5,22 +5,27 @@ Bluebird, a Twitter clone, is a social media application that allows users to pu
 ### 2. New account creation, login, and guest/demo login (10/14/2020, 2 days)
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
-* Users can't use certain features without logging in (creating chirps & likes)
+* Users can't use certain features without logging in (leaving reviews, uploading photos, or bonus: favoriting a hike)
+* Users have their own profiles
 
-### 3. Chirps (10/16/2020, 2 days)
-* Logged in users can create chirps
-* Users can view a list chirps
-* Logged in users can edit existing chirps
+### 3. Hikes (10/16/2020, 2 days)
+* Logged in users can search for and view hikes
+* Each hike has an associated topographical map and graph with elevation changes.
+* Each hike displays various data (length, elevation change, keywords, etc) unique to the hike.
+* Each hike shows standard weather forecast at trailhead (or mountain weather website API integration with elevation differences)
 
-### 4. Likes (10/20/2020, 2 days)
-* Logged in users can 'like' chirps
-* The like count is displayed for each chirp
+### 4. Reviews (10/20/2020, 2 days)
+* Users can view a hike's reviews
+* Logged in users can create reviews
+* Logged in users can edit and delete existing reviews
 
-### 5. Dashboard and Profile (10/21/2020, 1 day)
-* Users have a private dashboard of other user's chirps
-* Users have a public profile of their own chirps
+### 5. Photos (10/21/2020, 1 day)
+* Users can upload and delete their own photos
+* Users can view photos uploaded by other users
 
-### 6. Search Users (10/22/2020, 1 day)
-* Users can search for other users through text to see that user's profile
+### 6. Directions (10/22/2020, 1 day)
+* Users can click on a directions button which maps to the trailhead from their current location using google maps
 
 ### 7. Production README (10/23/2020, 0.5 days)
+
+### 8. BONUS: Users can favorite hikes which shows up in their profile.
