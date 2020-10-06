@@ -4,8 +4,8 @@ Welcome to the path wiki!
 
 Path Live
 
-* MVP list
-* Schema
+* [MVP list](https://github.com/gevorkia/path/wiki/MVP-list)
+* [Schema](https://github.com/gevorkia/path/wiki/schema)
 * Sample State
 * Frontend routes and components
 * Backend routes
