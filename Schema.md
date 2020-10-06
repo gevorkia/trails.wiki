@@ -50,4 +50,19 @@ Postgres Database Schema
 * index on hike_id, unique: true
 * index on user_id, unique: true
 
-(hike table to come, location data for mapping?) 
+## hikes
+
+| column name    | data type | details  |
+|----------------|-----------|----------|
+| id             | integer   | not null |
+| name           | string    | not null |
+| description    | integer   | not null |
+| length         | float     | not null |
+| difficulty     | string    | not null |
+| elevation_gain | integer   | not null |
+| route_type     | string    | not null |
+| usage          | string    |          |
+| latitude       | float     | not null |
+| longitude      | float     | not null |
+| created_at     | datetime  | not null |
+| updated_at     | datetime  | not null |
