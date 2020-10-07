@@ -1,6 +1,6 @@
 Postgres Database Schema
 
-## users
+## `users`
 
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
@@ -19,7 +19,7 @@ Postgres Database Schema
 * index on `email`, unique: true
 * index on `session_token`, unique: true
 
-## reviews
+## `reviews`
 
 | column name | data type | details                   |
 |-------------|-----------|---------------------------|
@@ -32,11 +32,11 @@ Postgres Database Schema
 | created_at  | datetime  | not null                  |
 | updated_at  | datetime  | not null                  |
 
-* index on hike_id, unique: true
-* index on user_id, unique: true
+* index on `hike_id`, unique: true
+* index on `user_id`, unique: true
 * (additional db constraint possible for review on date of hike per user)
 
-## photos
+## `photos`
 
 | column name | data type | details                   |
 |-------------|-----------|---------------------------|
@@ -50,7 +50,7 @@ Postgres Database Schema
 * index on hike_id, unique: true
 * index on user_id, unique: true
 
-## hikes
+## `hikes`
 
 | column name    | data type | details  |
 |----------------|-----------|----------|
