@@ -6,6 +6,6 @@ Welcome to the path wiki!
 
 * [MVP list](https://github.com/gevorkia/path/wiki/MVP-list)
 * [Schema](https://github.com/gevorkia/path/wiki/schema)
-* Sample State
+* [Sample State](https://github.com/gevorkia/path/wiki/Sample-State)
 * Frontend routes and components
 * Backend routes
