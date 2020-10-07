@@ -1,4 +1,4 @@
-Bluebird, a Twitter clone, is a social media application that allows users to publicly share short snippets of text that can be viewed and liked by other users.
+Path, an allTrails clone, is an application that allows users to find detailed information about hikes and contribute by adding reviews and photos of hikes they've completed. Bonus: Users can favorite hikes. 
 
 ### 1. Hosting on Heroku (10/13/2020)
 
