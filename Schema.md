@@ -66,6 +66,7 @@ Postgres Database Schema
 |----------------|-----------|--------------------------------|
 | id             | integer   | not null, primary key          |
 | name           | string    | not null, indexed, unique      |
+| location       | string    | not null                       |
 | description    | integer   | not null                       |
 | length         | float     | not null                       |
 | difficulty     | string    | not null                       |
@@ -81,6 +82,7 @@ Postgres Database Schema
 * index on `name, unique: true`
 * index on `park_id`
 * `park_id` references `parks` table
+* location will refer to city or region and the state (limited within USA) 
 
 ## `labels`
 
@@ -94,6 +96,24 @@ Postgres Database Schema
 | updated_at  | datetime  | not null                       |
 
 * index on `hike_id`
-* `hike_id` references `hike` table
+* `hike_id` references `hikes` table
 * index on `review_id`
 * `review_id` references `review` table
+
+## `parks`
+
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| name        | string    | not null                       |
+| description | text      | not null                       |
+| state       | string    | not null                       |
+| country     | string    | not null                       |
+| longitude   | float     | not null                       |
+| latitude    | float     | not null                       |
+| hike_id     | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+
+* index on `hike_id`
+* `hike_id` references `hikes` table
