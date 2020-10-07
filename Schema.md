@@ -41,7 +41,7 @@ Postgres Database Schema
 * index on `trail_id`
 * `trail_id` references `trails` table
 * index on `user_id`
-* `user_id` references `user` table
+* `user_id` references `users` table
 * `[trail_id, user_id], unique: true`
 
 ## `photos`
@@ -56,9 +56,9 @@ Postgres Database Schema
 | updated_at  | datetime  | not null                  |
 
 * index on `trail_id`
-* `trail_id` references `hike` table
+* `trail_id` references `trails` table
 * index on `user_id`
-* `user_id` references `user` table
+* `user_id` references `users` table
 
 ## `trails`
 
@@ -91,7 +91,7 @@ Postgres Database Schema
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
 | name        | string    | not null                       |
-| trail_id     | integer   | not null, indexed, foreign key |
+| trail_id    | integer   | not null, indexed, foreign key |
 | review_id   | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
@@ -99,7 +99,7 @@ Postgres Database Schema
 * index on `trail_id`
 * `trail_id` references `trails` table
 * index on `review_id`
-* `review_id` references `review` table
+* `review_id` references `reviews` table
 
 ## `parks`
 
