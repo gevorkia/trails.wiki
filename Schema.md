@@ -33,16 +33,16 @@ Postgres Database Schema
 | review        | text      | not null                       |
 | activity      | text      | not null                       |
 | activity_date | text      | not null                       |
-| hike_id       | integer   | not null, indexed, foreign key |
+| trail_id      | integer   | not null, indexed, foreign key |
 | user_id       | integer   | not null, indexed, foreign key |
 | created_at    | datetime  | not null                       |
 | updated_at    | datetime  | not null                       |
 
-* index on `hike_id`
-* `hike_id` references `hike` table
+* index on `trail_id`
+* `trail_id` references `trails` table
 * index on `user_id`
 * `user_id` references `user` table
-* `[hike_id, user_id], unique: true`
+* `[trail_id, user_id], unique: true`
 
 ## `photos`
 
@@ -50,35 +50,36 @@ Postgres Database Schema
 |-------------|-----------|---------------------------|
 | id          | integer   | not null, primary key     |
 | caption     | string    |                           |
-| hike_id     | integer   | not null, indexed, unique |
+| trail_id     | integer   | not null, indexed, unique |
 | user_id     | integer   | not null, indexed, unique |
 | created_at  | datetime  | not null                  |
 | updated_at  | datetime  | not null                  |
 
-* index on `hike_id`
-* `hike_id` references `hike` table
+* index on `trail_id`
+* `trail_id` references `hike` table
 * index on `user_id`
 * `user_id` references `user` table
 
-## `hikes`
+## `trails`
 
-| column name    | data type | details                        |
-|----------------|-----------|--------------------------------|
-| id             | integer   | not null, primary key          |
-| name           | string    | not null, indexed, unique      |
-| location       | string    | not null                       |
-| description    | integer   | not null                       |
-| length         | float     | not null                       |
-| difficulty     | string    | not null                       |
-| elevation_gain | integer   | not null                       |
-| route_type     | string    | not null                       |
-| usage          | string    |                                |
-| park_id        | integer   | not null, indexed, foreign key |
-| latitude       | float     | not null                       |
-| longitude      | float     | not null                       |
-| created_at     | datetime  | not null                       |
-| updated_at     | datetime  | not null                       |
+| column name    | data type | details                                |
+|----------------|-----------|----------------------------------------|
+| id             | integer   | not null, indexed primary key          |
+| name           | string    | not null, indexed, unique              |
+| location       | string    | not null                               |
+| description    | integer   | not null                               |
+| length         | float     | not null                               |
+| difficulty     | string    | not null                               |
+| elevation_gain | integer   | not null                               |
+| route_type     | string    | not null                               |
+| usage          | string    |                                        |
+| park_id        | integer   | not null, indexed, foreign key.        |
+| latitude       | float     | not null                               |
+| longitude      | float     | not null                               |
+| created_at     | datetime  | not null                               |
+| updated_at     | datetime  | not null                               |
 
+* index on `id` (parks and trails are searchable)
 * index on `name, unique: true`
 * index on `park_id`
 * `park_id` references `parks` table
@@ -90,13 +91,13 @@ Postgres Database Schema
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
 | name        | string    | not null                       |
-| hike_id     | integer   | not null, indexed, foreign key |
+| trail_id     | integer   | not null, indexed, foreign key |
 | review_id   | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
 
-* index on `hike_id`
-* `hike_id` references `hikes` table
+* index on `trail_id`
+* `trail_id` references `trails` table
 * index on `review_id`
 * `review_id` references `review` table
 
@@ -104,16 +105,17 @@ Postgres Database Schema
 
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
+| id          | integer   | not null, indexed, primary key |
 | name        | string    | not null                       |
 | description | text      | not null                       |
 | state       | string    | not null                       |
 | country     | string    | not null                       |
 | longitude   | float     | not null                       |
 | latitude    | float     | not null                       |
-| hike_id     | integer   | not null, indexed, foreign key |
+| trail_id    | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
 
-* index on `hike_id`
-* `hike_id` references `hikes` table
+* index on `id` (parks and trails are searchable)
+* index on `trail_id`
+* `trail_id` references `trails` table
