@@ -5,66 +5,95 @@ Postgres Database Schema
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
 | id              | integer   | not null, primary key     |
-| name            | string    | not null, indexed, unique |
-| location        | string    |                           |
-| about me        | text      |                           |
-| privacy         | boolean   | not null                  |
+| first_name      | string    | not null                  |
+| last_name       | string    | not null                  |
 | email           | string    | not null, indexed, unique |
+| about me        | text      |                           |
+| city            | string    |                           |
+| state           | string    |                           |
+| country         | string    |                           |
+| privacy         | boolean   | not null, default false   |
 | password_digest | string    | not null                  |
 | session_token   | string    | not null, indexed, unique |
 | created_at      | datetime  | not null                  |
 | updated_at      | datetime  | not null                  |
 
-* index on `name`, unique: true
-* index on `email`, unique: true
-* index on `session_token`, unique: true
+* index on `email, unique: true'
+* index on `session_token, unique: true'
+* boolean for 'privacy, default: false' 
+* optional profile photo 
 
 ## `reviews`
 
-| column name | data type | details                   |
-|-------------|-----------|---------------------------|
-| id          | integer   | not null                  |
-| date        | date      | not null                  |
-| rating      | integer   | not null                  |
-| review      | text      | not null                  |
-| hike_id     | integer   | not null, indexed, unique |
-| user_id     | integer   | not null, indexed, unique |
-| created_at  | datetime  | not null                  |
-| updated_at  | datetime  | not null                  |
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| id            | integer   | not null, primary key          |
+| date          | date      | not null                       |
+| rating        | integer   | not null                       |
+| review        | text      | not null                       |
+| activity      | text      | not null                       |
+| activity_date | text      | not null                       |
+| hike_id       | integer   | not null, indexed, foreign key |
+| user_id       | integer   | not null, indexed, foreign key |
+| created_at    | datetime  | not null                       |
+| updated_at    | datetime  | not null                       |
 
-* index on `hike_id`, unique: true
-* index on `user_id`, unique: true
-* (additional db constraint possible for review on date of hike per user)
+* index on `hike_id`
+* `hike_id` references `hike` table
+* index on `user_id`
+* `user_id` references `user` table
+* `[hike_id, user_id], unique: true`
 
 ## `photos`
 
 | column name | data type | details                   |
 |-------------|-----------|---------------------------|
-| id          | integer   | not null                  |
+| id          | integer   | not null, primary key     |
 | caption     | string    |                           |
 | hike_id     | integer   | not null, indexed, unique |
 | user_id     | integer   | not null, indexed, unique |
 | created_at  | datetime  | not null                  |
 | updated_at  | datetime  | not null                  |
 
-* index on hike_id, unique: true
-* index on user_id, unique: true
+* index on `hike_id`
+* `hike_id` references `hike` table
+* index on `user_id`
+* `user_id` references `user` table
 
 ## `hikes`
 
-| column name    | data type | details  |
-|----------------|-----------|----------|
-| id             | integer   | not null |
-| name           | string    | not null |
-| description    | integer   | not null |
-| length         | float     | not null |
-| difficulty     | string    | not null |
-| elevation_gain | integer   | not null |
-| route_type     | string    | not null |
-| usage          | string    |          |
-| latitude       | float     | not null |
-| longitude      | float     | not null |
-| created_at     | datetime  | not null |
-| updated_at     | datetime  | not null |
+| column name    | data type | details                        |
+|----------------|-----------|--------------------------------|
+| id             | integer   | not null, primary key          |
+| name           | string    | not null, indexed, unique      |
+| description    | integer   | not null                       |
+| length         | float     | not null                       |
+| difficulty     | string    | not null                       |
+| elevation_gain | integer   | not null                       |
+| route_type     | string    | not null                       |
+| usage          | string    |                                |
+| park_id        | integer   | not null, indexed, foreign key |
+| latitude       | float     | not null                       |
+| longitude      | float     | not null                       |
+| created_at     | datetime  | not null                       |
+| updated_at     | datetime  | not null                       |
 
-(may need additional tables. such as hike tags like those visible below the length on this link: https://www.alltrails.com/trail/us/california/beaudry-loop)
+* index on `name, unique: true`
+* index on `park_id`
+* `park_id` references `parks` table
+
+## `labels`
+
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| name        | string    | not null                       |
+| hike_id     | integer   | not null, indexed, foreign key |
+| review_id   | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+
+* index on `hike_id`
+* `hike_id` references `hike` table
+* index on `review_id`
+* `review_id` references `review` table
