@@ -8,7 +8,7 @@ Postgres Database Schema
 | first_name      | string    | not null                  |
 | last_name       | string    | not null                  |
 | email           | string    | not null, indexed, unique |
-| about me        | text      |                           |
+| about_me        | text      |                           |
 | city            | string    |                           |
 | state           | string    |                           |
 | country         | string    |                           |
