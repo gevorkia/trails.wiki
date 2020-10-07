@@ -2,7 +2,7 @@ Welcome to the path wiki!
 
 # Path Design Documents
 
-Path Live
+[Path Live](https://github.com/gevorkia/path/wiki)
 
 * [MVP list](https://github.com/gevorkia/path/wiki/MVP-list)
 * [Schema](https://github.com/gevorkia/path/wiki/schema)
