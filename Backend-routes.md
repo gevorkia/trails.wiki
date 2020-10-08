@@ -22,12 +22,12 @@
 * `GET /api/reviews` - returns reviews
 * `GET /api/reviews/:id` - returns a review (or always editing from a list?)
 * `POST /api/reviews` - create a review
-* `PATCH` /api/reviews/:id - edit a review
-* `DELETE` /api/reviews/:id - delete a review
+* `PATCH /api/reviews/:id` - edit a review
+* `DELETE /api/reviews/:id` - delete a review
 
 ## photos
 * `GET /api/photos` - returns photos
 * `POST /api/photos` - create a photo (upload)
-* `DELETE` /api/reviews/:id - delete a photo
+* `DELETE /api/reviews/:id` - delete a photo
 
 Bonus: favorited hikes?
