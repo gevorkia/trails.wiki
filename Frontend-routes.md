@@ -23,4 +23,4 @@
   * `ReviewIndex` (?)
 
 * `members/:id/reviews/` (on alltrails)
-  * `ReviewForm` (? doesn't redirect, pop for edit)
+  * `ReviewForm` (? doesn't redirect, pop up for edit)
