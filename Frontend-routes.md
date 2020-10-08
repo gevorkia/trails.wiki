@@ -24,3 +24,5 @@
 
 * `members/:id/reviews/` (on alltrails)
   * `ReviewForm` (? doesn't redirect, pop up for edit)
+
+Bonus: favorited hikes?
