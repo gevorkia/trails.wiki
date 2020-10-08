@@ -1,26 +1,26 @@
 * `/`
-`Homepage`
+  * `Homepage`
 
 * `/login`
-`SessionForm`
+  * `SessionForm`
 
 * `/signup`
-`SessionForm`
+  * `SessionForm`
 
 * `/users/:userId`  vs. `/members/:id` (on alltrails)
-`ProfileComponent`
+  * `ProfileComponent`
 
 * `/my/profile/edit`
-`ProfileForm`
+  * `ProfileForm`
 
 * `/trail/country/state/trailName` (on alltrails) vs. `/trail/trailName` vs. `/trail/:trailId
-`TrailComponent`
+  * `TrailComponent`
 
 * `/park/country/state/parkName` (on alltrails) vs. `/park/parkName` vs. `/park/:parkId
-`ParkComponent`
+  * `ParkComponent`
 
 * `members/:id/reviews/` (on alltrails) vs. `users/:id/reviews`
-`ReviewIndex` (?)
+  * `ReviewIndex` (?)
 
 * `members/:id/reviews/` (on alltrails)
-`ReviewForm` (? doesn't redirect, pop for edit)
+  * `ReviewForm` (? doesn't redirect, pop for edit)
