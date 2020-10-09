@@ -7,21 +7,23 @@
 * `/signup`
   * `SessionForm`
 
-* `/users/:userId`  
+* `/users/:id`  
   * `ProfileComponent`
 
 * `/user/edit`
   * `ProfileForm`
 
-* `/trail/:trailId`
+* `/trail/:id`
   * `TrailComponent`
      * `TrailReviews`
 
-* `/park/:parkId`
+* `/park/:id`
   * `ParkComponent`
 
 * `users/:id/reviews`
   * `CurrentUserReviewIndex` 
 
 
-Bonus: favorited hikes?
+Bonus: 
+  * `trail/:id/map/:id` - map page with elevation graph 
+  * accessible from `/trail/:trailId` upon clicking on map
