@@ -7,24 +7,24 @@
 * `/signup`
   * `SessionForm`
 
-* `/users/:id`  
+* `/users/:userId`  
   * `ProfileComponent`
 
 * `/user/edit`
   * `ProfileForm`
 
-* `/trail/:id`
+* `/trail/:trailId`
   * `TrailComponent`
      * `TrailReviews`
 
-* `/park/:id`
+* `/park/:parkId`
   * `ParkComponent`
 
-* `users/:id/reviews`
+* `users/:userId/reviews`
   * `CurrentUserReviewIndex` 
 
 
 BONUS: 
-  * `trail/:id/map/:id` - map page with elevation graph 
+  * `trail/:trailId/map/:mapId` - map page with elevation graph 
   * accessible from `/trail/:id` upon clicking on map
   * or map it as a large pop-up overlay with background dimmed
