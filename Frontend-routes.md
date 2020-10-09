@@ -7,22 +7,21 @@
 * `/signup`
   * `SessionForm`
 
-* `/users/:userId`  vs. `/members/:id` (on alltrails)
+* `/users/:userId`  
   * `ProfileComponent`
 
-* `/my/profile/edit`
+* `/user/edit`
   * `ProfileForm`
 
-* `/trail/country/state/trailName` (on alltrails) vs. `/trail/trailName` vs. `/trail/:trailId
+* `/trail/:trailId`
   * `TrailComponent`
+     * `TrailReviews`
 
-* `/park/country/state/parkName` (on alltrails) vs. `/park/parkName` vs. `/park/:parkId
+* `/park/:parkId`
   * `ParkComponent`
 
-* `members/:id/reviews/` (on alltrails) vs. `users/:id/reviews`
-  * `ReviewIndex` (?)
+* `users/:id/reviews`
+  * `CurrentUserReviewIndex` 
 
-* `members/:id/reviews/` (on alltrails)
-  * `ReviewForm` (? doesn't redirect, pop up for edit)
 
 Bonus: favorited hikes?
