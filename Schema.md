@@ -9,9 +9,7 @@ Postgres Database Schema
 | last_name       | string    | not null                  |
 | email           | string    | not null, indexed, unique |
 | about_me        | text      |                           |
-| city            | string    |                           |
-| state           | string    |                           |
-| country         | string    |                           |
+| location        | string    |                           |
 | privacy         | boolean   | not null, default false   |
 | password_digest | string    | not null                  |
 | session_token   | string    | not null, indexed, unique |
@@ -21,7 +19,9 @@ Postgres Database Schema
 * index on `email, unique: true'
 * index on `session_token, unique: true'
 * boolean for 'privacy, default: false' 
-* optional profile photo 
+* optional profile photo (AWS)
+
+* a `user` will have a `has_many` association with `reviews`
 
 ## `reviews`
 
@@ -50,7 +50,7 @@ Postgres Database Schema
 |-------------|-----------|---------------------------|
 | id          | integer   | not null, primary key     |
 | caption     | string    |                           |
-| trail_id     | integer   | not null, indexed, unique |
+| trail_id    | integer   | not null, indexed, unique |
 | user_id     | integer   | not null, indexed, unique |
 | created_at  | datetime  | not null                  |
 | updated_at  | datetime  | not null                  |
@@ -66,24 +66,44 @@ Postgres Database Schema
 |----------------|-----------|----------------------------------------|
 | id             | integer   | not null, indexed primary key          |
 | name           | string    | not null, indexed, unique              |
-| location       | string    | not null                               |
 | description    | integer   | not null                               |
 | length         | float     | not null                               |
 | difficulty     | string    | not null                               |
 | elevation_gain | integer   | not null                               |
 | route_type     | string    | not null                               |
 | usage          | string    |                                        |
-| park_id        | integer   | not null, indexed, foreign key.        |
-| latitude       | float     | not null                               |
-| longitude      | float     | not null                               |
+| park_id        | integer   | not null, indexed, foreign key         |
+| lat            | float     | not null                               |
+| lng            | float     | not null                               |
 | created_at     | datetime  | not null                               |
 | updated_at     | datetime  | not null                               |
 
-* index on `id` (parks and trails are searchable)
 * index on `name, unique: true`
 * index on `park_id`
 * `park_id` references `parks` table
-* location will refer to city or region and the state (limited within USA) 
+
+* a `trail` will have a `has_many` association with `reviews`
+* a `trail` will have a `has_many` association with `photos`
+
+## `parks`
+
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, indexed, primary key |
+| name        | string    | not null                       |
+| description | text      | not null                       |
+| state       | string    | not null                       |
+| country     | string    | not null                       |
+| lat         | float     | not null                       |
+| lng         | float     | not null                       |
+| trail_id    | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+
+* index on `trail_id`
+* `trail_id` references `trails` table
+
+* a `park` will have an association with many `trails`
 
 ## `labels`
 
@@ -100,22 +120,3 @@ Postgres Database Schema
 * `trail_id` references `trails` table
 * index on `review_id`
 * `review_id` references `reviews` table
-
-## `parks`
-
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, indexed, primary key |
-| name        | string    | not null                       |
-| description | text      | not null                       |
-| state       | string    | not null                       |
-| country     | string    | not null                       |
-| longitude   | float     | not null                       |
-| latitude    | float     | not null                       |
-| trail_id    | integer   | not null, indexed, foreign key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-
-* index on `id` (parks and trails are searchable)
-* index on `trail_id`
-* `trail_id` references `trails` table
