@@ -26,4 +26,4 @@
 
 Bonus: 
   * `trail/:id/map/:id` - map page with elevation graph 
-  * accessible from `/trail/:trailId` upon clicking on map
+  * accessible from `/trail/:id` upon clicking on map
