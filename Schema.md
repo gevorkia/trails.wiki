@@ -16,9 +16,9 @@ Postgres Database Schema
 | created_at      | datetime  | not null                  |
 | updated_at      | datetime  | not null                  |
 
-* index on `email, unique: true'
-* index on `session_token, unique: true'
-* boolean for 'privacy, default: false' 
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+* boolean for 'privacy, default: false`
 * optional profile photo (AWS)
 
 * a `user` will have a `has_many` association with `reviews`
