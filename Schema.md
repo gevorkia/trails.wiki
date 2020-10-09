@@ -29,10 +29,10 @@ Postgres Database Schema
 |----------------|-----------|----------------------------------------|
 | id             | integer   | not null, indexed primary key          |
 | name           | string    | not null, indexed, unique              |
+| difficulty     | string    | not null                               |
 | summary        | text      | not null                               |
 | description    | text      | not null                               |
 | length         | float     | not null                               |
-| difficulty     | string    | not null                               |
 | elevation_gain | integer   | not null                               |
 | route_type     | string    | not null                               |
 | usage          | string    |                                        |
@@ -55,18 +55,18 @@ Postgres Database Schema
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, indexed, primary key |
 | name        | string    | not null                       |
+| type        | string    | not null                       |
 | summary     | text      | not null                       |
 | description | text      | not null                       |
-| state       | string    | not null                       |
-| country     | string    | not null                       |
+| location    | string    | not null                       |
+| acreage     | integer   | not null                       |
+| contact     | string    | not null                       |
+| website     | string    | not null                       |
 | lat         | float     | not null                       |
 | lng         | float     | not null                       |
-| trail_id    | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
 
-* index on `trail_id`
-* `trail_id` references `trails` table
 
 * a `park` will have an association with many `trails`
 
@@ -79,7 +79,7 @@ Postgres Database Schema
 | rating        | integer   | not null                       |
 | review        | text      | not null                       |
 | activity      | text      | not null                       |
-| activity_date | text      | not null                       |
+| date          | text      | not null                       |
 | trail_id      | integer   | not null, indexed, foreign key |
 | user_id       | integer   | not null, indexed, foreign key |
 | created_at    | datetime  | not null                       |
