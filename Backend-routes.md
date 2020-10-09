@@ -16,11 +16,11 @@
 * `GET /api/trails/:id` - returns information for a specified trail 
 
 ## parks 
-* `GET /api/parks/:id` - returns information for specified park
+* `GET /api/parks/:park_id/trails` - returns information for specified park
 
 ## reviews 
 * `GET /api/reviews` - returns reviews
-* `GET /api/reviews/:id` - returns a review (or always editing from a list?)
+* `GET /api/reviews/:id` - returns a review
 * `POST /api/reviews` - create a review
 * `PATCH /api/reviews/:id` - edit a review
 * `DELETE /api/reviews/:id` - delete a review
@@ -28,6 +28,6 @@
 ## photos
 * `GET /api/photos` - returns photos
 * `POST /api/photos` - create a photo (upload)
-* `DELETE /api/reviews/:id` - delete a photo
+* `DELETE /api/photos/:id` - delete a photo
 
 Bonus: favorited hikes?
