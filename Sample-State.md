@@ -182,9 +182,7 @@
         lastName:  "Galayan",
         email: "AnoushGalayan22@gmail.com",
         aboutMe: "",
-        city: "Los Angeles",
-        state: "CA",
-        country: "USA",
+        location: "Los Angeles, CA",
         privacy: true
       }
     },
