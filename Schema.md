@@ -29,7 +29,8 @@ Postgres Database Schema
 |----------------|-----------|----------------------------------------|
 | id             | integer   | not null, indexed primary key          |
 | name           | string    | not null, indexed, unique              |
-| description    | integer   | not null                               |
+| summary        | text      | not null                               |
+| description    | text      | not null                               |
 | length         | float     | not null                               |
 | difficulty     | string    | not null                               |
 | elevation_gain | integer   | not null                               |
@@ -54,6 +55,7 @@ Postgres Database Schema
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, indexed, primary key |
 | name        | string    | not null                       |
+| summary     | text      | not null                       |
 | description | text      | not null                       |
 | state       | string    | not null                       |
 | country     | string    | not null                       |
