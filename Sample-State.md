@@ -65,8 +65,7 @@
     },
     reviews: {
         1: {
-            id: 1,
-            date: 
+            id: 1, 
             rating: 5,
             review: "Sad to hear it is now closed. This is a fantastic 
                     overnight hike that takes you into the hills to view a 
@@ -86,7 +85,7 @@
         1: {
             id: 1
             caption: "Hot springs at twilight. Relaxing."
-            trailId: 1
+            trailId: 1,
             userId: 1
         }
     },
