@@ -24,6 +24,7 @@
   * `CurrentUserReviewIndex` 
 
 
-Bonus: 
+BONUS: 
   * `trail/:id/map/:id` - map page with elevation graph 
   * accessible from `/trail/:id` upon clicking on map
+  * or map it as a large pop-up overlay with background dimmed
