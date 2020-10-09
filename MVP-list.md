@@ -6,7 +6,7 @@ Path, an allTrails clone, is an application that allows users to find detailed i
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (leaving reviews, or uploading photos)
-* Users have their own profiles
+* Users have their own profiles and can optionally upload a photo.
 
 ### 3. Hikes (10/16/2020, 2 days)
 * Logged in users can search for and view hikes
