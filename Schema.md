@@ -127,7 +127,7 @@ Postgres Database Schema
 | updated_at    | datetime  | not null                       |
 
 * index on `tag_id`
-* `trag_id` references `tags` table
+* `tag_id` references `tags` table
 * index on `taggable_id`
 * polymorphic assication with `hikes`, `reviews`, and `parks` tables. `taggable_id` and `taggable_type` reference these three tables.
 * `[tag_id, taggable_id, taggable_type], unique: true`
