@@ -23,43 +23,6 @@ Postgres Database Schema
 
 * a `user` will have a `has_many` association with `reviews`
 
-## `reviews`
-
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| date          | date      | not null                       |
-| rating        | integer   | not null                       |
-| review        | text      | not null                       |
-| activity      | text      | not null                       |
-| activity_date | text      | not null                       |
-| trail_id      | integer   | not null, indexed, foreign key |
-| user_id       | integer   | not null, indexed, foreign key |
-| created_at    | datetime  | not null                       |
-| updated_at    | datetime  | not null                       |
-
-* index on `trail_id`
-* `trail_id` references `trails` table
-* index on `user_id`
-* `user_id` references `users` table
-* `[trail_id, user_id], unique: true`
-
-## `photos`
-
-| column name | data type | details                   |
-|-------------|-----------|---------------------------|
-| id          | integer   | not null, primary key     |
-| caption     | string    |                           |
-| trail_id    | integer   | not null, indexed, unique |
-| user_id     | integer   | not null, indexed, unique |
-| created_at  | datetime  | not null                  |
-| updated_at  | datetime  | not null                  |
-
-* index on `trail_id`
-* `trail_id` references `trails` table
-* index on `user_id`
-* `user_id` references `users` table
-
 ## `trails`
 
 | column name    | data type | details                                |
@@ -105,18 +68,66 @@ Postgres Database Schema
 
 * a `park` will have an association with many `trails`
 
-## `labels`
+## `reviews`
 
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| name        | string    | not null                       |
-| trail_id    | integer   | not null, indexed, foreign key |
-| review_id   | integer   | not null, indexed, foreign key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| id            | integer   | not null, primary key          |
+| date          | date      | not null                       |
+| rating        | integer   | not null                       |
+| review        | text      | not null                       |
+| activity      | text      | not null                       |
+| activity_date | text      | not null                       |
+| trail_id      | integer   | not null, indexed, foreign key |
+| user_id       | integer   | not null, indexed, foreign key |
+| created_at    | datetime  | not null                       |
+| updated_at    | datetime  | not null                       |
 
 * index on `trail_id`
 * `trail_id` references `trails` table
-* index on `review_id`
-* `review_id` references `reviews` table
+* index on `user_id`
+* `user_id` references `users` table
+* `[trail_id, user_id], unique: true`
+
+## `photos`
+
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| id          | integer   | not null, primary key     |
+| caption     | string    |                           |
+| trail_id    | integer   | not null, indexed, unique |
+| user_id     | integer   | not null, indexed, unique |
+| created_at  | datetime  | not null                  |
+| updated_at  | datetime  | not null                  |
+
+* index on `trail_id`
+* `trail_id` references `trails` table
+* index on `user_id`
+* `user_id` references `users` table
+
+## `tags`
+
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| name        | string    | not null              |
+| tag_type    | string    | not null              |
+| created_at  | datetime  | not null              |
+| updated_at  | datetime  | not null              |
+
+## `taggable`
+
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| id            | integer   | not null, primary key          |
+| tag_id        | integer   | not null, indexed, foreign key |
+| taggable_id   | integer   | not null, indexed, foreign key |
+| taggable_type | string    | not null                       |
+| created_at    | datetime  | not null                       |
+| updated_at    | datetime  | not null                       |
+
+* index on `tag_id`
+* `trag_id` references `tags` table
+* index on `taggable_id`
+* polymorphic assication with `hikes`, `reviews`, and `parks` tables. `taggable_id` and `taggable_type` reference these three tables.
+* `[tag_id, taggable_id, taggable_type], unique: true`
