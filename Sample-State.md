@@ -41,7 +41,7 @@
     parks: {
         1: {
             id: 1, 
-            name: "Pfeiffer Big Sur State Park"
+            name: "Pfeiffer Big Sur State Park",
             summary: "Looking for a great trail in Pfeiffer Big Sur State Park, 
                      California? AllTrails has 10 great hiking trails, forest 
                      trails, river trails and more, with hand-curated trail 
@@ -51,10 +51,10 @@
                      trails in Pfeiffer Big Sur State Park ranging from 0.8 to 
                      2.5 miles and from 216 to 616 feet above sea level. Start 
                      checking them out and you'll be out on the trail in no 
-                     time!"
+                     time!",
             description: "Three are many scenic trails in Pfeiffer Big Sur 
                          State Park. Enjoy the wildlife and many different 
-                         trees in the park. "
+                         trees in the park.",
             location: "Big Sur, CA",
             acreage: 1006,
             contact: "831-667-1112",
@@ -74,7 +74,7 @@
                     with others was a great cap the day.
 
                     I hope the restoration efforts are successful, and that the 
-                    trail can reopen in a more sustainable manner."
+                    trail can reopen in a more sustainable manner.",
             activity: "backpacking",
             date: "2020-09-13",
             trailId: 1,
@@ -83,8 +83,8 @@
     },
     photos: {
         1: {
-            id: 1
-            caption: "Hot springs at twilight. Relaxing."
+            id: 1,
+            caption: "Hot springs at twilight. Relaxing.",
             trailId: 1,
             userId: 1
         }
@@ -178,14 +178,14 @@
     users: {
       1: {
         id: 1,
-        firstName: "Anoush"       
-        lastName:  "Galayan"
-        email: "AnoushGalayan22@gmail.com"
-        aboutMe: 
+        firstName: "Anoush",       
+        lastName:  "Galayan",
+        email: "AnoushGalayan22@gmail.com",
+        aboutMe: "",
         city: "Los Angeles",
-        state: "CA"
-        country: "USA"
-        privacy: true,
+        state: "CA",
+        country: "USA",
+        privacy: true
       }
     },
   },
@@ -194,7 +194,7 @@
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    reviewForm: ["Review body cannot be blank"],
+    reviewForm: ["Review body cannot be blank"]
   },
   session: { currentUserId: 1 }
 }
