@@ -8,11 +8,11 @@ Path, an allTrails clone, is an application that allows users to find detailed i
 * Users can't use certain features without logging in (leaving reviews, or uploading photos)
 * Users have their own profiles and can optionally upload a photo.
 
-### 3. Hikes (10/16/2020, 2 days)
-* Logged in users can search for and view hikes
-* Each hike has an associated topographical map
-* Each hike displays various data (length, elevation change, keywords, etc) unique to the hike.
-* Each hike shows standard weather forecast at trailhead (or mountain weather website API integration with elevation differences)
+### 3. Trails (10/16/2020, 2 days)
+* Logged in users can search for and view trails
+* Each trail has an associated topographical map
+* Each trail displays various data (length, elevation change, keywords, etc) unique to the trail.
+* Each trail shows standard weather forecast at trailhead (or mountain weather website API integration with elevation differences)
 
 ### 4. Reviews (10/20/2020, 2 days)
 * Users can view a hike's reviews
